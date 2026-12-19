@@ -32,6 +32,9 @@
     font-family: "Figtree", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased;
   }
+  /* no orphan words: even title lines, no single word on a paragraph's last line */
+  body{text-wrap:pretty}
+  :where(h1,h2,h3,h4,h5,h6){text-wrap:balance;overflow-wrap:break-word}
   a { color: var(--accent-2); text-decoration: none; }
   a:hover { text-decoration: underline; }
   code, kbd {
@@ -131,7 +134,7 @@
     <img src="otto-256.png" alt="Otto icon: three faders on a green tile">
     <div>
       <h1><svg class="wordmark" viewBox="-7 13 314 74" role="img" aria-label="Otto"><circle cx="42" cy="50" r="30" fill="none" stroke="var(--text)" stroke-width="13"/><rect x="108.5" y="20" width="13" height="60" rx="6.5" fill="var(--text)" opacity=".35"/><rect x="92" y="38" width="46" height="14" rx="7" fill="var(--accent-2)"/><rect x="178.5" y="20" width="13" height="60" rx="6.5" fill="var(--text)" opacity=".35"/><rect x="162" y="58" width="46" height="14" rx="7" fill="var(--accent-2)"/><circle cx="258" cy="50" r="30" fill="none" stroke="var(--text)" stroke-width="13"/></svg></h1>
-      <p>Per-app volume for Windows, done right. One hand on the mouse, no key held, nothing to install.</p>
+      <p>Per-app volume for Windows, done right. One hand on the mouse, no key held, nothing to&nbsp;install.</p>
       <div class="pills">
         <span class="pill">Windows 10 / 11</span><span class="pill">x64</span><span class="pill">Portable</span><span class="pill">Free</span>
       </div>
@@ -147,19 +150,19 @@
   </div>
   <p class="note">Unsigned: on a new PC Windows SmartScreen may show "Windows protected your PC" once. Choose <em>More info → Run anyway</em>.</p>
 
-  <h2>What it does</h2>
+  <h2>What it&nbsp;does</h2>
   <div class="grid">
-    <div class="card"><h3><span class="glyph">▤</span>The mixer</h3><p>Click the normal Windows speaker icon (or press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>) and get every app that has audio: icon, slider, live meter, mute. Drag it anywhere and it stays open.</p></div>
-    <div class="card"><h3><span class="glyph">↕</span>Scroll on the taskbar</h3><p>Wheel over an app's taskbar button changes that app's volume, no key needed. Hover shows its level. Over the clock or empty taskbar: master volume.</p></div>
-    <div class="card"><h3><span class="glyph">⌥</span>Alt + scroll anywhere</h3><p>Hold <kbd>Alt</kbd> and scroll over any window, full-screen games included, to change that app's volume. The modifier is configurable.</p></div>
-    <div class="card"><h3><span class="glyph">◔</span>Start level for new apps</h3><p>The moment an app opens its audio, before you hear anything, Otto sets it to your start level (50 % by default). Per-app rules give some apps their own, or leave them alone.</p></div>
-    <div class="card"><h3><span class="glyph">◎</span>One pill, one place</h3><p>Every change shows a small glass pill at a fixed spot: top, center or bottom of the screen the mouse is on. Your choice.</p></div>
-    <div class="card"><h3><span class="glyph">▣</span>Quiet by design</h3><p>Lives in the tray, opens no window on start, one small exe. Settings in <code>%APPDATA%\Otto</code>, or next to the exe in portable mode.</p></div>
-    <div class="card wide"><h3><span class="glyph">▲</span>Louder than 100 %</h3><p>Slide an app past 100 % to boost just that app, or the master past 100 % to boost everything, up to 200 %. Goes through FxSound (free, installed from Otto\'s settings): FxSound lifts the sound and Otto turns the other apps down to match, so nothing is delayed.</p></div>
-    <div class="card wide"><h3><span class="glyph">↻</span>Updates itself</h3><p>Otto checks GitHub twice a day. When a new version is out, the tray menu shows <em>Update to vX</em>: one click downloads it, verifies its checksum, swaps the exe and restarts. Settings stay.</p></div>
+    <div class="card"><h3><span class="glyph">▤</span>The mixer</h3><p>Click the normal Windows speaker icon (or press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>) and get every app that has audio: icon, slider, live meter, mute. Drag it anywhere and it stays&nbsp;open.</p></div>
+    <div class="card"><h3><span class="glyph">↕</span>Scroll on the taskbar</h3><p>Wheel over an app's taskbar button changes that app's volume, no key needed. Hover shows its level. Over the clock or empty taskbar: master&nbsp;volume.</p></div>
+    <div class="card"><h3><span class="glyph">⌥</span>Alt + scroll anywhere</h3><p>Hold <kbd>Alt</kbd> and scroll over any window, full-screen games included, to change that app's volume. The modifier is&nbsp;configurable.</p></div>
+    <div class="card"><h3><span class="glyph">◔</span>Start level for new&nbsp;apps</h3><p>The moment an app opens its audio, before you hear anything, Otto sets it to your start level (50 % by default). Per-app rules give some apps their own, or leave them&nbsp;alone.</p></div>
+    <div class="card"><h3><span class="glyph">◎</span>One pill, one&nbsp;place</h3><p>Every change shows a small glass pill at a fixed spot: top, center or bottom of the screen the mouse is on. Your&nbsp;choice.</p></div>
+    <div class="card"><h3><span class="glyph">▣</span>Quiet by&nbsp;design</h3><p>Lives in the tray, opens no window on start, one small exe. Settings in <code>%APPDATA%\Otto</code>, or next to the exe in portable&nbsp;mode.</p></div>
+    <div class="card wide"><h3><span class="glyph">▲</span>Louder than 100 %</h3><p>Slide an app past 100 % to boost just that app, or the master past 100 % to boost everything, up to 200 %. Goes through FxSound (free, installed from Otto\'s settings): FxSound lifts the sound and Otto turns the other apps down to match, so nothing is&nbsp;delayed.</p></div>
+    <div class="card wide"><h3><span class="glyph">↻</span>Updates itself</h3><p>Otto checks GitHub twice a day. When a new version is out, the tray menu shows <em>Update to vX</em>: one click downloads it, verifies its checksum, swaps the exe and restarts. Settings&nbsp;stay.</p></div>
   </div>
 
-  <h2>Looks like this</h2>
+  <h2>Looks like&nbsp;this</h2>
   <div class="demo">
     <div class="row"><div class="ic c"></div><div><div class="name">Google Chrome</div><div class="track"><i style="width:58%"></i><b style="left:58%"></b></div><div class="meter" style="width:31%"></div></div><div class="pct">58</div></div>
     <div class="row"><div class="ic d"></div><div><div class="name">Discord</div><div class="track"><i style="width:80%"></i><b style="left:80%"></b></div><div class="meter" style="width:12%"></div></div><div class="pct">80</div></div>
@@ -170,59 +173,59 @@
   <h2>Cheat sheet</h2>
   <table>
     <tr><th>Do this</th><th>Result</th></tr>
-    <tr><td>Click the speaker tray icon</td><td><p>Opens Otto's mixer instead of the Windows slider. Right-click stays Windows'.</p></td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd></td><td><p>Opens the mixer where the mouse is. Configurable.</p></td></tr>
-    <tr><td>Wheel over a taskbar button</td><td><p>That app's volume. Hovering shows the level pill.</p></td></tr>
+    <tr><td>Click the speaker tray icon</td><td><p>Opens Otto's mixer instead of the Windows slider. Right-click stays&nbsp;Windows'.</p></td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd></td><td><p>Opens the mixer where the mouse is.&nbsp;Configurable.</p></td></tr>
+    <tr><td>Wheel over a taskbar button</td><td><p>That app's volume. Hovering shows the level&nbsp;pill.</p></td></tr>
     <tr><td>Wheel over clock / tray / empty taskbar</td><td><p>Master volume.</p></td></tr>
-    <tr><td><kbd>Alt</kbd> + wheel over a window</td><td><p>That app's volume, wherever the window is, games included.</p></td></tr>
-    <tr><td>Click an app's icon in the mixer</td><td><p>Mute / unmute it.</p></td></tr>
-    <tr><td>Drag the mixer, or click its pin</td><td><p>It stays open until <kbd>Esc</kbd>, the pin, or the tray.</p></td></tr>
-    <tr><td>Right-click Otto's tray icon</td><td><p>Open mixer · Settings · Start with Windows · Quit.</p></td></tr>
+    <tr><td><kbd>Alt</kbd> + wheel over a window</td><td><p>That app's volume, wherever the window is, games&nbsp;included.</p></td></tr>
+    <tr><td>Click an app's icon in the mixer</td><td><p>Mute / unmute&nbsp;it.</p></td></tr>
+    <tr><td>Drag the mixer, or click its pin</td><td><p>It stays open until <kbd>Esc</kbd>, the pin, or the&nbsp;tray.</p></td></tr>
+    <tr><td>Right-click Otto's tray icon</td><td><p>Open mixer · Settings · Start with Windows ·&nbsp;Quit.</p></td></tr>
   </table>
 
   <h2>Settings</h2>
   <div class="grid">
-    <div class="card"><h3>Quick adjust</h3><p>Taskbar scrolling, hover pill, speaker-icon click, the Alt gesture and its modifier (Alt, Ctrl+Alt, Shift+Alt, Ctrl+Shift), the wheel step (1 / 2 / 5 %), pill on/off and its position.</p></div>
-    <div class="card"><h3>Mixer</h3><p>The hotkey, start with Windows.</p></div>
+    <div class="card"><h3>Quick adjust</h3><p>Taskbar scrolling, hover pill, speaker-icon click, the Alt gesture and its modifier (Alt, Ctrl+Alt, Shift+Alt, Ctrl+Shift), the wheel step (1 / 2 / 5 %), pill on/off and its&nbsp;position.</p></div>
+    <div class="card"><h3>Mixer</h3><p>The hotkey, start with&nbsp;Windows.</p></div>
     <div class="card"><h3>Boost</h3><p>Let the sliders go past 100 % or not, and how far (150 / 200 / 300 %).</p></div>
-    <div class="card"><h3>FxSound</h3><p>Get FxSound in one click, then turn it on or off, pick its preset, set clarity, ambience, surround, dynamic boost and bass, and choose its speakers, right in Otto.</p></div>
-    <div class="card"><h3>Updates</h3><p>Check for updates, install the new version in one click, or turn the automatic check off.</p></div>
-    <div class="card"><h3>New apps</h3><p>The default start level and per-app rules: an app can have its own start level or be left alone. Apps already playing when Otto starts are never touched.</p></div>
+    <div class="card"><h3>FxSound</h3><p>Get FxSound in one click, then turn it on or off, pick its preset, set clarity, ambience, surround, dynamic boost and bass, and choose its speakers, right in&nbsp;Otto.</p></div>
+    <div class="card"><h3>Updates</h3><p>Check for updates, install the new version in one click, or turn the automatic check&nbsp;off.</p></div>
+    <div class="card"><h3>New apps</h3><p>The default start level and per-app rules: an app can have its own start level or be left alone. Apps already playing when Otto starts are never&nbsp;touched.</p></div>
   </div>
 
-  <h2>Install &amp; run</h2>
+  <h2>Install &amp;&nbsp;run</h2>
   <div class="steps">
-    <div class="step"><div><strong>Download</strong><p>Grab the portable zip from the latest release, unzip anywhere (a folder on your tools drive is perfect).</p></div></div>
-    <div class="step"><div><strong>Run Otto.exe</strong><p>It appears in the tray. Click the Windows speaker icon to see the mixer.</p></div></div>
-    <div class="step"><div><strong>Optional</strong><p>Settings → "Start Otto when Windows starts". For a USB stick, drop an empty file named <code>portable</code> next to the exe and it keeps its settings there.</p></div></div>
+    <div class="step"><div><strong>Download</strong><p>Grab the portable zip from the latest release, unzip anywhere (a folder on your tools drive is&nbsp;perfect).</p></div></div>
+    <div class="step"><div><strong>Run Otto.exe</strong><p>It appears in the tray. Click the Windows speaker icon to see the&nbsp;mixer.</p></div></div>
+    <div class="step"><div><strong>Optional</strong><p>Settings → "Start Otto when Windows starts". For a USB stick, drop an empty file named <code>portable</code> next to the exe and it keeps its settings&nbsp;there.</p></div></div>
   </div>
-  <p class="note" style="margin-top:14px">Command line: <code>Otto.exe --quit</code> asks a running Otto to exit, <code>Otto.exe --autostart</code> starts it and switches start-with-Windows on, <code>Otto.exe --update-now</code> updates a fresh start to the latest release, <code>Otto.exe --probe out.json</code> is a headless self-test.</p>
+  <p class="note" style="margin-top:14px">Command line: <code>Otto.exe --quit</code> asks a running Otto to exit, <code>Otto.exe --autostart</code> starts it and switches start-with-Windows on, <code>Otto.exe --update-now</code> updates a fresh start to the latest release, <code>Otto.exe --probe out.json</code> is a headless&nbsp;self-test.</p>
 
-  <h2>Good to know</h2>
+  <h2>Good to&nbsp;know</h2>
   <div class="grid">
-    <div class="card"><h3>Admin apps</h3><p>Apps running as administrator do not receive the scroll gestures unless Otto itself runs elevated (Windows rule). The mixer still controls them.</p></div>
-    <div class="card"><h3>Loudness ≠ volume</h3><p>A video mastered louder than the voice chat next to it is a loudness problem, not a volume one. Windows' per-app meter cannot tell the two apart, so Otto does not pretend to; Windows' own "Loudness Equalization" (device properties → Enhancements) flattens everything system-wide if you want that.</p></div>
-    <div class="card"><h3>Build it yourself</h3><p>.NET 8 SDK, then <code>dotnet publish</code> (see the README in the repo). C#, WPF, NAudio for Windows Core Audio.</p></div>
+    <div class="card"><h3>Admin apps</h3><p>Apps running as administrator do not receive the scroll gestures unless Otto itself runs elevated (Windows rule). The mixer still controls&nbsp;them.</p></div>
+    <div class="card"><h3>Loudness ≠ volume</h3><p>A video mastered louder than the voice chat next to it is a loudness problem, not a volume one. Windows' per-app meter cannot tell the two apart, so Otto does not pretend to; Windows' own "Loudness Equalization" (device properties → Enhancements) flattens everything system-wide if you want&nbsp;that.</p></div>
+    <div class="card"><h3>Build it yourself</h3><p>.NET 8 SDK, then <code>dotnet publish</code> (see the README in the repo). C#, WPF, NAudio for Windows Core&nbsp;Audio.</p></div>
   </div>
 
   <h2>Changelog</h2>
   <div class="log">
-    <div class="ver"><div class="tag">0.6.3</div><ul><li><strong>Smoother volume sliders.</strong> Dragging a slider or scrolling no longer stutters while the mixer is open.</li><li>Clicking the Windows speaker icon opens Otto every time, also right after a tray icon appeared or moved, after switching to FxSound, or after closing the mixer a moment before.</li><li>Hovering the speaker icon shows nothing: no Windows tooltip.</li></ul></div>
-    <div class="ver"><div class="tag">0.6.2</div><ul><li>Fullscreen and borderless games and apps are left alone: scrolling or clicking where the taskbar or the speaker icon would be no longer changes the volume or opens Otto when a window covers them.</li></ul></div>
-    <div class="ver"><div class="tag">0.6.1</div><ul><li><strong>FxSound button in the mixer.</strong> Turn FxSound on or off right from Otto's mixer, next to the pin. If FxSound isn't running, Otto starts it hidden.</li><li>FxSound's window no longer pops up when Otto changes something: it stays in the tray.</li></ul></div>
-    <div class="ver"><div class="tag">0.6.0</div><ul><li><strong>Otto × FxSound.</strong> Boost now goes through FxSound: no more static, no delay. Settings get an FxSound card: install it, turn it on, pick a preset, tune its effects and speakers.</li><li>The older spare-output boost is now an option you pick, off by default.</li></ul></div>
-    <div class="ver"><div class="tag">0.5.0</div><ul><li><strong>Boost above 100 %.</strong> Push an app's slider past 100 % to make just that app louder (up to 200 %, or 150 / 300 % in Settings). Push the master slider past 100 % to make every app louder at once.</li><li>Boost needs a spare output that nobody listens to: VB-CABLE, or Voicemeeter's "VoiceMeeter Input". Otto finds it by itself, sends the boosted app there, records it and plays it louder on your speakers, with a limiter so it doesn't crackle. Without a spare output the sliders stop at 100 % as before.</li><li>Scrolling stops at 100 % once on the way up; the next notch goes into boost. Boosted levels show in green.</li></ul></div>
-    <div class="ver"><div class="tag">0.4.5</div><ul><li>Otto has its own lettering: the name is drawn, not typed. The two Ts are faders and their crossbars are the knobs, set at two heights. It's in the settings window, on this page and in the README banner.</li></ul></div>
-    <div class="ver"><div class="tag">0.4.4</div><ul><li>New look for the icon: the fader bars are dark green instead of grey, in the tray, the app icon and this page.</li></ul></div>
-    <div class="ver"><div class="tag">0.4.3</div><ul><li>Fixed 0.4.2 mistaking a visible tray icon for a missing one, which made the icon blink every 30 seconds. The icon repair now only acts when the icon is really gone.</li></ul></div>
-    <div class="ver"><div class="tag">0.4.2</div><ul><li>The tray icon fixes itself: right after Windows starts, Otto could run with no icon in the tray. Otto now checks that its icon is really there (after start, every 30 s, after sleep or unlock) and puts it back if it went missing.</li></ul></div>
-    <div class="ver"><div class="tag">0.4.1</div><ul><li>Fixed the move from Fader: right after updating, 0.4.0 could stop halfway through starting. An updated <code>Fader.exe</code> now hands over to a fresh <code>Otto.exe</code> and removes itself.</li></ul></div>
-    <div class="ver"><div class="tag">0.4.0</div><ul><li>Fader is now <strong>Otto</strong>, after Otto Suwen from Re:Zero, the merchant who hears every voice around him. New green look from his cloak.</li><li>Updating from Fader keeps your settings and start-with-Windows, and replaces <code>Fader.exe</code> with <code>Otto.exe</code> by itself.</li></ul></div>
-    <div class="ver"><div class="tag">0.3.0</div><ul><li>Built-in updater: <em>Check for updates</em> in the tray menu and in Settings, automatic check twice a day, one-click install with checksum verification.</li><li>Install 0.3.0 by hand once; every later version arrives through the app.</li></ul></div>
-    <div class="ver"><div class="tag">0.2.2</div><ul><li>The level pill sits at one fixed spot (top / center / bottom, your pick) instead of jumping around.</li></ul></div>
-    <div class="ver"><div class="tag">0.2.1</div><ul><li>Removed the per-app volume cap (apps never raise their own session volume, so it had nothing to do).</li></ul></div>
-    <div class="ver"><div class="tag">0.2.0</div><ul><li>Scroll over taskbar buttons without a key, hover pill, speaker-icon click opens Otto.</li><li>Drag or pin the mixer to keep it open; resizable, scrollable Settings.</li><li>Portable self-contained build; <code>--quit</code> and <code>--autostart</code>.</li><li>Removed the loudness guard and the blur option.</li></ul></div>
-    <div class="ver"><div class="tag">0.1.0</div><ul><li>First version: mixer flyout, Alt+scroll, start level and cap rules, tray icon, hotkey.</li></ul></div>
+    <div class="ver"><div class="tag">0.6.3</div><ul><li><strong>Smoother volume sliders.</strong> Dragging a slider or scrolling no longer stutters while the mixer is&nbsp;open.</li><li>Clicking the Windows speaker icon opens Otto every time, also right after a tray icon appeared or moved, after switching to FxSound, or after closing the mixer a moment&nbsp;before.</li><li>Hovering the speaker icon shows nothing: no Windows&nbsp;tooltip.</li></ul></div>
+    <div class="ver"><div class="tag">0.6.2</div><ul><li>Fullscreen and borderless games and apps are left alone: scrolling or clicking where the taskbar or the speaker icon would be no longer changes the volume or opens Otto when a window covers&nbsp;them.</li></ul></div>
+    <div class="ver"><div class="tag">0.6.1</div><ul><li><strong>FxSound button in the mixer.</strong> Turn FxSound on or off right from Otto's mixer, next to the pin. If FxSound isn't running, Otto starts it&nbsp;hidden.</li><li>FxSound's window no longer pops up when Otto changes something: it stays in the&nbsp;tray.</li></ul></div>
+    <div class="ver"><div class="tag">0.6.0</div><ul><li><strong>Otto × FxSound.</strong> Boost now goes through FxSound: no more static, no delay. Settings get an FxSound card: install it, turn it on, pick a preset, tune its effects and&nbsp;speakers.</li><li>The older spare-output boost is now an option you pick, off by&nbsp;default.</li></ul></div>
+    <div class="ver"><div class="tag">0.5.0</div><ul><li><strong>Boost above 100 %.</strong> Push an app's slider past 100 % to make just that app louder (up to 200 %, or 150 / 300 % in Settings). Push the master slider past 100 % to make every app louder at&nbsp;once.</li><li>Boost needs a spare output that nobody listens to: VB-CABLE, or Voicemeeter's "VoiceMeeter Input". Otto finds it by itself, sends the boosted app there, records it and plays it louder on your speakers, with a limiter so it doesn't crackle. Without a spare output the sliders stop at 100 % as&nbsp;before.</li><li>Scrolling stops at 100 % once on the way up; the next notch goes into boost. Boosted levels show in&nbsp;green.</li></ul></div>
+    <div class="ver"><div class="tag">0.4.5</div><ul><li>Otto has its own lettering: the name is drawn, not typed. The two Ts are faders and their crossbars are the knobs, set at two heights. It's in the settings window, on this page and in the README&nbsp;banner.</li></ul></div>
+    <div class="ver"><div class="tag">0.4.4</div><ul><li>New look for the icon: the fader bars are dark green instead of grey, in the tray, the app icon and this&nbsp;page.</li></ul></div>
+    <div class="ver"><div class="tag">0.4.3</div><ul><li>Fixed 0.4.2 mistaking a visible tray icon for a missing one, which made the icon blink every 30 seconds. The icon repair now only acts when the icon is really&nbsp;gone.</li></ul></div>
+    <div class="ver"><div class="tag">0.4.2</div><ul><li>The tray icon fixes itself: right after Windows starts, Otto could run with no icon in the tray. Otto now checks that its icon is really there (after start, every 30 s, after sleep or unlock) and puts it back if it went&nbsp;missing.</li></ul></div>
+    <div class="ver"><div class="tag">0.4.1</div><ul><li>Fixed the move from Fader: right after updating, 0.4.0 could stop halfway through starting. An updated <code>Fader.exe</code> now hands over to a fresh <code>Otto.exe</code> and removes&nbsp;itself.</li></ul></div>
+    <div class="ver"><div class="tag">0.4.0</div><ul><li>Fader is now <strong>Otto</strong>, after Otto Suwen from Re:Zero, the merchant who hears every voice around him. New green look from his&nbsp;cloak.</li><li>Updating from Fader keeps your settings and start-with-Windows, and replaces <code>Fader.exe</code> with <code>Otto.exe</code> by&nbsp;itself.</li></ul></div>
+    <div class="ver"><div class="tag">0.3.0</div><ul><li>Built-in updater: <em>Check for updates</em> in the tray menu and in Settings, automatic check twice a day, one-click install with checksum&nbsp;verification.</li><li>Install 0.3.0 by hand once; every later version arrives through the&nbsp;app.</li></ul></div>
+    <div class="ver"><div class="tag">0.2.2</div><ul><li>The level pill sits at one fixed spot (top / center / bottom, your pick) instead of jumping&nbsp;around.</li></ul></div>
+    <div class="ver"><div class="tag">0.2.1</div><ul><li>Removed the per-app volume cap (apps never raise their own session volume, so it had nothing to&nbsp;do).</li></ul></div>
+    <div class="ver"><div class="tag">0.2.0</div><ul><li>Scroll over taskbar buttons without a key, hover pill, speaker-icon click opens&nbsp;Otto.</li><li>Drag or pin the mixer to keep it open; resizable, scrollable&nbsp;Settings.</li><li>Portable self-contained build; <code>--quit</code> and <code>--autostart</code>.</li><li>Removed the loudness guard and the blur&nbsp;option.</li></ul></div>
+    <div class="ver"><div class="tag">0.1.0</div><ul><li>First version: mixer flyout, Alt+scroll, start level and cap rules, tray icon,&nbsp;hotkey.</li></ul></div>
   </div>
 
   <footer>
