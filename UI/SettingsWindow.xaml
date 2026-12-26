@@ -91,7 +91,7 @@
                                  Text="{Binding Hotkey, Mode=OneWay}" PreviewKeyDown="Hotkey_PreviewKeyDown"
                                  ToolTip="Click here, then press the shortcut you want. Backspace removes it."/>
                     </Grid>
-                    <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding AutoStartEnabled}" Content="Start Otto when Windows starts"/>
+                    <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding AutoStartEnabled}" Content="Start with Windows"/>
                     <TextBlock Style="{StaticResource DimText}" FontSize="11" Foreground="{StaticResource TextFaintBrush}" TextWrapping="Wrap" Margin="0,8,0,0"
                                Text="Drag the mixer panel anywhere to keep it open; the pin button does the same. Esc or the pin closes it again."/>
 

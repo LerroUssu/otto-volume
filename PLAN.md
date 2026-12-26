@@ -46,7 +46,8 @@ Apps also remember their last level, so Chrome comes back at 100 % and a game at
    removed: on Windows 10 the accent blur paints a square region behind the rounded panel.
 6b. **Pill position** (v0.2.2): the OSD pill used to anchor to what was scrolled (window top, taskbar thumbnail, screen bottom) and jumped around; it now always sits at a fixed spot (top / centre / bottom of the cursor's monitor, setting, default bottom).
 7. **Packaging**: `dist\portable\Otto.exe` is self-contained (runtime inside, compressed single
-   file); a `portable` marker or `settings.json` next to the exe makes it keep its data there.
+   file); opened from a download it installs itself (`Setup.cs`, `UI/SetupWindow.xaml`); a `portable`
+   marker or `settings.json` next to the exe makes it run from there and keep its data there.
    Releases are copied to `M:\SOFTWARES\Otto`. `--quit` exits a running instance cleanly,
    `--autostart` turns on start-with-Windows (used to launch it from outside my sandbox via Explorer).
 8. Settings window for all of the above, "start with Windows" toggle, single instance,

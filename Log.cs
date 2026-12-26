@@ -16,6 +16,7 @@ public static class Log
     private static readonly object Gate = new();
     private static StreamWriter? _writer;
     private static string? _writerPath;
+    private static bool _stopped;
 
     /// <summary>Last failure while opening or writing the log, for the probe.</summary>
     public static string? LastError { get; private set; }
@@ -23,6 +24,7 @@ public static class Log
 
     private static string ResolveDataDir()
     {
+        if (Setup.Trial != null) return Path.Combine(Setup.Trial, "data", "Otto");
         try
         {
             var exeDir = Path.GetDirectoryName(Environment.ProcessPath);
@@ -55,7 +57,19 @@ public static class Log
         var line = $"{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff} {message}";
         lock (Gate)
         {
+            if (_stopped) return;
             if (!TryWrite(File, line) && !TryWrite(FallbackFile, line)) { /* nothing more we can do */ }
+        }
+    }
+
+    /// <summary>Otto is being removed: nothing more is written, so the files can go.</summary>
+    public static void Stop()
+    {
+        lock (Gate)
+        {
+            _stopped = true;
+            _writer?.Dispose();
+            _writer = null;
         }
     }
 

@@ -5,23 +5,29 @@
 *Formerly **Fader**. Named after Otto Suwen from Re:Zero, the merchant whose blessing lets him hear every voice around him; the green comes from his cloak. Updating from Fader keeps your settings and renames `Fader.exe` to `Otto.exe` by itself.*
 
 Per-app volume for Windows 10/11 that is actually quick to use, plus a start level that stops
-apps from launching too loud. One hand on the mouse, no key held, nothing to install.
+apps from launching too loud. One hand on the mouse, no key held.
 
 **[Download the latest release](https://github.com/LerroUssu/otto-volume/releases/latest)** · [Pretty overview page](https://lerroussu.github.io/otto-volume/) · MIT
 
 ## Get it
 
-- `dist\portable\Otto.exe` — **runs on any Windows 10/11 x64 PC**, nothing to install (the .NET
-  runtime is inside; ~70 MB). Copy it anywhere. Put an empty file named `portable` (or a
-  `settings.json`) next to it and Otto keeps its settings and log in that folder instead of
-  `%APPDATA%\Otto` — handy on a USB stick.
-- `dist\Otto.exe` — small build (~1 MB) for PCs that already have the .NET 8 Desktop runtime.
+- Download `Otto-…-win-x64-portable.exe` and open it. A small window shows the folder it goes in
+  (**Change** picks another) and one button, **Install**. Otto is then in the Start menu, starts with
+  Windows (Settings → *Start with Windows*) and is in Windows' list of installed apps. For this user
+  only, no administrator. It runs on any Windows 10/11 x64 PC: the .NET runtime is inside (~70 MB).
+- `Otto-…-win-x64-needs-dotnet8.exe` is the small build (~1 MB) for PCs that already have the .NET 8
+  Desktop runtime.
+- Without installing, on a USB stick for example: put an empty file named `portable` (or a
+  `settings.json`) next to the exe. Otto then runs from there and keeps its settings and log in that
+  folder instead of `%APPDATA%\Otto`.
+- Opening a newer download over an installed Otto updates it in place. An Otto from before 0.7.0 that
+  updates itself is added to the installed apps and the Start menu where it stands.
 - Unsigned: on another PC Windows SmartScreen may say "Windows protected your PC" the first time;
   choose More info → Run anyway.
 
 ## Use it
 
-Run `Otto.exe`. It lives in the tray (no window). Then:
+Otto lives in the tray (no window). Then:
 
 | Do this | Result |
 | --- | --- |
@@ -114,10 +120,13 @@ app, so everything Otto sets persists like a manual change in the Windows mixer.
 
 - Settings: `%APPDATA%\Otto\settings.json` (plain JSON, editable while Otto is closed)
 - Log: `%APPDATA%\Otto\otto.log`
-- "Start with Windows" writes `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\Otto` only when you turn it on.
+- "Start with Windows" is `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\Otto`: on after a first
+  install, then only what the switch says.
+- Start menu: `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Otto.lnk`
 
-To uninstall: quit Otto, turn off "Start with Windows" first if you enabled it, delete the
-folder and `%APPDATA%\Otto`.
+To uninstall: Windows Settings → Apps → Otto → Uninstall (or `Otto.exe --uninstall`). It removes the
+program, its shortcut and its start with Windows, and asks whether your settings and app rules go
+too. Other files in the folder stay. `--uninstall --quiet` asks nothing and keeps the settings.
 
 ## Build
 
@@ -128,6 +137,8 @@ dotnet publish -c Release -r win-x64 --self-contained false -p:PublishSingleFile
 ```
 
 Headless self-test (opens no window, changes nothing): `Otto.exe --probe report.json`.
+Install and uninstall, in a folder and a registry key of their own, with pictures of the window beside
+the report: `OTTO_SETUP_TEST=<empty folder> Otto.exe --setup-selftest report.json`.
 
 
 ## How it works

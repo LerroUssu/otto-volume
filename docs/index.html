@@ -136,9 +136,9 @@
     <img src="otto-256.png" alt="Otto icon: three faders on a green tile">
     <div>
       <h1><svg class="wordmark" viewBox="-7 13 314 74" role="img" aria-label="Otto"><circle cx="42" cy="50" r="30" fill="none" stroke="var(--text)" stroke-width="13"/><rect x="108.5" y="20" width="13" height="60" rx="6.5" fill="var(--text)" opacity=".35"/><rect x="92" y="38" width="46" height="14" rx="7" fill="var(--accent-2)"/><rect x="178.5" y="20" width="13" height="60" rx="6.5" fill="var(--text)" opacity=".35"/><rect x="162" y="58" width="46" height="14" rx="7" fill="var(--accent-2)"/><circle cx="258" cy="50" r="30" fill="none" stroke="var(--text)" stroke-width="13"/></svg></h1>
-      <p>Per-app volume for Windows, done right. One hand on the mouse, no key held, nothing to&nbsp;install.</p>
+      <p>Per-app volume for Windows, done right. One hand on the mouse, no key&nbsp;held.</p>
       <div class="pills">
-        <span class="pill">Windows 10 / 11</span><span class="pill">x64</span><span class="pill">Portable</span><span class="pill">Free</span>
+        <span class="pill">Windows 10 / 11</span><span class="pill">x64</span><span class="pill">No admin rights</span><span class="pill">Free</span>
       </div>
     </div>
   </header>
@@ -146,7 +146,7 @@
   <div class="cta">
     <a class="btn primary" href="https://github.com/LerroUssu/otto-volume/releases/latest">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-      Download Otto <small>· portable zip, runs anywhere</small>
+      Download Otto <small>· installs in one click</small>
     </a>
     <a class="btn" href="https://github.com/LerroUssu/otto-volume">Source on GitHub</a>
   </div>
@@ -197,9 +197,9 @@
 
   <h2>Install &amp;&nbsp;run</h2>
   <div class="steps">
-    <div class="step"><div><strong>Download</strong><p>Grab the portable zip from the latest release, unzip anywhere (a folder on your tools drive is&nbsp;perfect).</p></div></div>
-    <div class="step"><div><strong>Run Otto.exe</strong><p>It appears in the tray. Click the Windows speaker icon to see the&nbsp;mixer.</p></div></div>
-    <div class="step"><div><strong>Optional</strong><p>Settings → "Start Otto when Windows starts". For a USB stick, drop an empty file named <code>portable</code> next to the exe and it keeps its settings&nbsp;there.</p></div></div>
+    <div class="step"><div><strong>Download</strong><p>Take <code>Otto-…-portable.exe</code> from the latest&nbsp;release.</p></div></div>
+    <div class="step"><div><strong>Open it, press Install</strong><p>Keep the folder it shows or pick another. Otto is then in the tray and in the Start menu. Click the Windows speaker icon to see the&nbsp;mixer.</p></div></div>
+    <div class="step"><div><strong>Remove it</strong><p>Windows Settings → Apps → Otto → Uninstall. It asks whether your settings go too. For a USB stick, no install: drop an empty file named <code>portable</code> next to the exe and it keeps its settings&nbsp;there.</p></div></div>
   </div>
   <p class="note" style="margin-top:14px">Command line: <code>Otto.exe --quit</code> asks a running Otto to exit, <code>Otto.exe --autostart</code> starts it and switches start-with-Windows on, <code>Otto.exe --update-now</code> updates a fresh start to the latest release, <code>Otto.exe --probe out.json</code> is a headless&nbsp;self-test.</p>
 
@@ -212,6 +212,7 @@
 
   <h2>Changelog</h2>
   <div class="log">
+    <div class="ver"><div class="tag">0.7.0</div><ul><li><strong>Otto installs like a normal app.</strong> Open the download, press Install: Start menu, start with Windows, Windows' list of installed&nbsp;apps.</li><li>Uninstall from Windows' settings. It asks before deleting your settings and app&nbsp;rules.</li><li>An Otto you already have updates itself into this and keeps everything where it&nbsp;is.</li></ul></div>
     <div class="ver"><div class="tag">0.6.3</div><ul><li><strong>Smoother volume sliders.</strong> Dragging a slider or scrolling no longer stutters while the mixer is&nbsp;open.</li><li>Clicking the Windows speaker icon opens Otto every time, also right after a tray icon appeared or moved, after switching to FxSound, or after closing the mixer a moment&nbsp;before.</li><li>Hovering the speaker icon shows nothing: no Windows&nbsp;tooltip.</li></ul></div>
     <div class="ver"><div class="tag">0.6.2</div><ul><li>Fullscreen and borderless games and apps are left alone: scrolling or clicking where the taskbar or the speaker icon would be no longer changes the volume or opens Otto when a window covers&nbsp;them.</li></ul></div>
     <div class="ver"><div class="tag">0.6.1</div><ul><li><strong>FxSound button in the mixer.</strong> Turn FxSound on or off right from Otto's mixer, next to the pin. If FxSound isn't running, Otto starts it&nbsp;hidden.</li><li>FxSound's window no longer pops up when Otto changes something: it stays in the&nbsp;tray.</li></ul></div>

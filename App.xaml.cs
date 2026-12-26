@@ -64,6 +64,26 @@ public partial class App : Application
             return;
         }
 
+        if (e.Args.Length > 0 && e.Args[0].Equals("--setup-selftest", StringComparison.OrdinalIgnoreCase))
+        {
+            int code = 1;
+            try { code = SetupSelfTest.Run(e.Args.Length > 1 ? e.Args[1] : "setup-selftest.json"); }
+            catch (Exception ex) { Log.Error("setup selftest", ex); }
+            Shutdown(code);
+            return;
+        }
+
+        if (e.Args.Any(a => a.Equals("--uninstall", StringComparison.OrdinalIgnoreCase)))
+        {
+            if (!e.Args.Any(a => a.Equals("--quiet", StringComparison.OrdinalIgnoreCase))) { ShowSetup(remove: true); return; }
+            int code = 0;
+            try { Setup.Remove(mine: false); } catch (SetupException) { code = 1; }
+            Shutdown(code);
+            return;
+        }
+        // Opened by hand and not installed: a downloaded copy. Any switch means somebody knows what they are doing.
+        if (e.Args.Length == 0 && Setup.Wanted()) { ShowSetup(remove: false); return; }
+
         bool wantQuit = e.Args.Any(a => a.Equals("--quit", StringComparison.OrdinalIgnoreCase));
         bool wantAutostart = e.Args.Any(a => a.Equals("--autostart", StringComparison.OrdinalIgnoreCase));
         bool quiet = e.Args.Any(a => a.Equals("--quiet", StringComparison.OrdinalIgnoreCase));
@@ -78,9 +98,9 @@ public partial class App : Application
         if (!wantQuit && HandOffFromFaderExe(quiet)) { Shutdown(0); return; }
 
         // Single instance: a second launch asks the first one to open the mixer (or, with --quit, to exit cleanly).
-        _mutex = new Mutex(true, @"Local\Otto.SingleInstance", out bool isFirst);
+        _mutex = new Mutex(true, Setup.InstanceName, out bool isFirst);
         _showSignal = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\Otto.ShowFlyout");
-        _quitSignal = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\Otto.Quit");
+        _quitSignal = new EventWaitHandle(false, EventResetMode.AutoReset, Setup.QuitName);
         if (!isFirst)
         {
             if (wantQuit) _quitSignal.Set();
@@ -102,6 +122,7 @@ public partial class App : Application
         signalThread.Start();
 
         MigrateFromFader();
+        Setup.Follow(inUse: justUpdated || AutoStart.IsEnabled());
         _settings = Settings.Load();
         ApplyAccent(_settings.Accent);
 
@@ -164,6 +185,14 @@ public partial class App : Application
             else Log.Write("[update] --update-now: " + _updates.Status);
         });
         Log.Write($"[app] started v{typeof(App).Assembly.GetName().Version} hook={_gesture.HookInstalled} data={Log.Dir}");
+    }
+
+    private void ShowSetup(bool remove)
+    {
+        var window = new SetupWindow(remove);
+        window.Closed += (_, _) => Shutdown();
+        window.Show();
+        window.Activate();
     }
 
     /// <summary>Running as Fader.exe: copy to Otto.exe next to it, start that (it waits for this process to exit), and stop here.</summary>
@@ -282,6 +311,7 @@ public partial class App : Application
             _service?.Dispose();
             if (_mutex != null) { try { _mutex.ReleaseMutex(); } catch { } _mutex.Dispose(); }
             Log.Write("[app] exit");
+            Setup.Finish();
         }
         catch (Exception ex) { Log.Error("exit", ex); }
         base.OnExit(e);
